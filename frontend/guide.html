@@ -3,585 +3,764 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<title>Panduan Penggunaan | User Guide - PRISM</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Cara Guna | How to Use</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html {
-  overflow-x: hidden;
-  width: 100%;
-  background: #f1f5f9;
+:root {
+  --cream: #f9f5f0;
+  --ink: #1f1a17;
+  --ink-soft: #4b4540;
+  --muted: #6b635c;
+  --line: #ece5dc;
+  --orange: #ff5e36;
+  --orange-hover: #f04e26;
+  --orange-ink: #d4481a;
+  --orange-soft: #fdeee4;
+  --bad: #dc2626;
+  --bad-soft: #fdecec;
 }
+html { background: #efe8df; overflow-x: hidden; }
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  width: 100%;
+  background: #efe8df;
+  color: var(--ink);
   min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  background: #f1f5f9;
-  color: #0f172a;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
   overflow-x: hidden;
 }
-.page-container {
+.page {
   width: 100%;
-  max-width: 680px;
+  max-width: 560px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3.5rem;
-  background: #f8fafc;
-  box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+  padding: 1.25rem 1.25rem 2rem;
+  background: var(--cream);
+  box-shadow: 0 0 40px rgba(31, 26, 23, 0.08);
   display: flex;
   flex-direction: column;
 }
-.top-nav {
+
+/* Top bar */
+.topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
 }
-.back-link {
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #475569;
+  justify-content: center;
   text-decoration: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: 9999px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.back-link:hover {
-  color: #ff5e36;
-  border-color: #ff5e36;
-  background: #fff5f2;
+.icon-btn:hover { background: #fbf8f4; }
+.topbar-title {
+  flex: 1;
+  min-width: 0;
 }
-.back-link svg {
-  width: 16px;
-  height: 16px;
+.topbar-title h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.topbar-title p {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .lang-toggle {
   display: inline-flex;
-  align-items: center;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 9999px;
-  padding: 2px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  flex-shrink: 0;
 }
 .lang-btn {
   border: none;
   background: transparent;
-  font-family: inherit;
-  font-size: 0.78rem;
+  font: inherit;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #64748b;
-  padding: 0.35rem 0.8rem;
-  border-radius: 9999px;
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 .lang-btn.active {
-  background: #ff5e36;
+  background: var(--orange);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(255, 94, 54, 0.35);
-}
-.content-card {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 1.6rem 1.35rem;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05);
-  margin-bottom: 1.25rem;
-}
-.page-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.35rem;
-  line-height: 1.25;
 }
 
-/* Steps list */
-.step-item {
-  position: relative;
+/* Hero */
+.hero {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
   display: flex;
   gap: 1rem;
-  margin-bottom: 1.75rem;
+  align-items: center;
 }
-.step-item:last-child {
-  margin-bottom: 0.5rem;
-}
-.step-num-badge {
+.hero-art {
+  width: 112px;
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #ff5e36;
-  color: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.hero-art svg { display: block; width: 100%; height: auto; }
+.hero h2 {
   font-size: 1.15rem;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(255, 94, 54, 0.35);
-}
-.step-body {
-  flex: 1;
-}
-.step-title {
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
   margin-bottom: 0.35rem;
-  letter-spacing: -0.01em;
 }
-.step-desc {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: #334155;
-  margin-bottom: 0.65rem;
-}
-
-/* Checklist for step 4 */
-.step-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0.65rem 0 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-.step-checklist li {
-  position: relative;
-  padding-left: 1.35rem;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: #334155;
-}
-.step-checklist li::before {
-  content: "•";
-  position: absolute;
-  left: 0.35rem;
-  top: -1px;
-  color: #ff5e36;
-  font-size: 1.25rem;
-  line-height: 1.35;
-}
-
-/* Photo angle guide (Betul vs Salah) */
-.angle-guide-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-  margin: 0.95rem 0 0.5rem;
-}
-@media (max-width: 520px) {
-  .angle-guide-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.angle-card {
-  border-radius: 14px;
-  padding: 1rem 0.9rem;
-  border: 1.5px solid;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.15s ease;
-}
-.angle-card.correct {
-  background: #f0fdf4;
-  border-color: #86efac;
-}
-.angle-card.wrong {
-  background: #fef2f2;
-  border-color: #fca5a5;
-}
-.angle-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+.hero p {
   font-size: 0.85rem;
-  font-weight: 800;
-  padding: 0.35rem 0.7rem;
-  border-radius: 9999px;
-  margin-bottom: 0.65rem;
-  align-self: flex-start;
-}
-.angle-badge.correct {
-  background: #16a34a;
-  color: #ffffff;
-}
-.angle-badge.wrong {
-  background: #dc2626;
-  color: #ffffff;
-}
-.angle-badge svg {
-  width: 14px;
-  height: 14px;
-}
-.angle-card-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.35rem;
-}
-.angle-card-desc {
-  font-size: 0.83rem;
+  color: var(--ink-soft);
   line-height: 1.5;
-  color: #475569;
 }
-.angle-vis {
-  margin: 0.7rem 0 0.4rem;
-  height: 72px;
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px dashed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.angle-card.correct .angle-vis {
-  border-color: #86efac;
-}
-.angle-card.wrong .angle-vis {
-  border-color: #fca5a5;
-}
-
-/* Payment badges */
-.payment-methods-grid {
+.step-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+.step-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--orange-ink);
+  background: var(--orange-soft);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+}
+
+/* Section headings */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.4rem 0 0.65rem 0.25rem;
+}
+
+/* Step cards */
+.step-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+.step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.step-num {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--orange);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin-top: 0.3rem;
+}
+.step-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
   margin-top: 0.5rem;
+}
+.step-desc strong { color: var(--ink); }
+.here-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--orange-ink);
+  background: var(--orange-soft);
+  border-radius: 999px;
+  padding: 0.15rem 0.5rem;
+  vertical-align: 2px;
+}
+
+/* Angle diagram */
+.angle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.angle-box {
+  border-radius: 16px;
+  padding: 0.6rem 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  background: #fbf8f4;
+}
+.angle-box svg { display: block; width: 100%; height: auto; }
+.angle-cap {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+  line-height: 1.3;
+}
+.mark {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+.mark svg { width: 11px; height: 11px; }
+.mark.ok { background: var(--orange); }
+.mark.no { background: var(--bad); }
+
+/* Photo examples */
+.example-good {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0.85rem;
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 0.9rem;
+  align-items: center;
+}
+.shot {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #d6b088;
+}
+.shot svg { display: block; width: 100%; height: 100%; }
+.shot-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.5rem 0.22rem 0.3rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.shot-badge svg { width: 12px; height: 12px; }
+.shot-badge.ok { background: var(--orange); }
+.shot-badge.no { background: var(--bad); }
+.good-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.good-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.good-list li {
+  display: flex;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.good-list .mark { margin-top: 1px; }
+.example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.example-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.6rem 0.6rem 0.75rem;
+}
+.example-card h3 {
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin: 0.6rem 0.15rem 0.2rem;
+  letter-spacing: -0.01em;
+}
+.example-card p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0.15rem;
+}
+
+/* Payment */
+.pay-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
 }
 .pay-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 9999px;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.82rem;
+  gap: 0.4rem;
+  background: #fbf8f4;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: #1e293b;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
-.pay-pill-dot {
-  width: 8px;
-  height: 8px;
+.pay-pill i {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #ff5e36;
+  background: var(--orange);
 }
+.pay-pill.soon { color: var(--muted); }
+.pay-pill.soon i { background: #c8bfb5; }
+.check-list {
+  list-style: none;
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.check-list li {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.check-list .mark { margin-top: 2px; }
 
-/* Action button */
-.btn-primary {
-  display: inline-flex;
+/* Help + CTA */
+.help-card {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  background: var(--orange-soft);
+  border-radius: 22px;
+  padding: 1rem 1.1rem;
+  margin-top: 1.25rem;
+}
+.help-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--orange-ink);
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  background: #ff5e36;
-  color: #ffffff;
-  font-weight: 700;
+}
+.help-card h3 {
   font-size: 0.95rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: 9999px;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+.help-card p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 60px;
+  margin-top: 1.25rem;
+  border-radius: 20px;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
   text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px rgba(255, 94, 54, 0.35);
-  width: 100%;
+  box-shadow: 0 12px 26px -12px rgba(255, 94, 54, 0.6);
+  transition: background 0.15s ease;
 }
-.btn-primary:hover {
-  background: #e04823;
-  transform: translateY(-1px);
-}
+.cta:hover { background: var(--orange-hover); }
 
-.help-block {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: #475569;
-}
-.help-block strong {
-  color: #0f172a;
-}
-
-.quick-links-footer {
+.footer {
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
   text-align: center;
   font-size: 0.72rem;
-  color: #64748b;
+  color: #8a8079;
   line-height: 1.7;
 }
-.quick-links-footer .footer-links {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 0.4rem 0.55rem;
-  margin-bottom: 0.65rem;
+  gap: 0.3rem 0.55rem;
+  margin-bottom: 0.5rem;
 }
-.quick-links-footer .footer-link {
-  color: #64748b;
+.footer-links a {
+  color: #8a8079;
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.15s ease;
 }
-.quick-links-footer .footer-link:hover {
-  color: #ff5e36;
-  text-decoration: underline;
-}
-.quick-links-footer .dot {
-  color: #cbd5e1;
-  font-size: 0.6rem;
-}
-.quick-links-footer .footer-brand {
-  font-size: 0.68rem;
-  color: #94a3b8;
+.footer-links a:hover { color: var(--orange); text-decoration: underline; }
+.footer-links .dot { color: #d6cdc3; font-size: 0.6rem; }
+.footer-brand { font-size: 0.68rem; color: #a59c94; }
+
+@media (max-width: 380px) {
+  .page { padding-left: 1rem; padding-right: 1rem; }
+  .hero-art { width: 92px; }
+  .example-good { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
-<div class="page-container">
-  <nav class="top-nav">
-    <a href="/" class="back-link">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
-      <span data-lang="bm">Pengimbas</span>
-      <span data-lang="en" style="display:none;">Scanner</span>
+
+<!-- Shared drawings for the examples -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="table">
+      <rect width="200" height="200" fill="#d6b088"/>
+      <path d="M0 48H200M0 104H200M0 158H200" stroke="#c99f74" stroke-width="2"/>
+      <path d="M0 22H200M0 76H200M0 131H200M0 184H200" stroke="#dbb994" stroke-width="1"/>
+    </g>
+    <g id="plate">
+      <circle cx="100" cy="102" r="63" fill="#000" opacity="0.12"/>
+      <circle cx="100" cy="100" r="62" fill="#ffffff" stroke="#e6ddd1" stroke-width="2"/>
+      <circle cx="100" cy="100" r="49" fill="#fbf8f3" stroke="#efe7dc" stroke-width="1.5"/>
+      <!-- rice -->
+      <ellipse cx="94" cy="106" rx="27" ry="22" fill="#fffdf7" stroke="#ece3d5" stroke-width="1.2"/>
+      <circle cx="84" cy="100" r="2" fill="#f1e9dc"/><circle cx="98" cy="112" r="2" fill="#f1e9dc"/><circle cx="104" cy="98" r="1.8" fill="#f1e9dc"/>
+      <!-- sambal egg -->
+      <circle cx="77" cy="81" r="12" fill="#d63d26"/>
+      <circle cx="77" cy="81" r="5.5" fill="#f6c443"/>
+      <!-- fried chicken -->
+      <path d="M110 74c10-8 26-6 30 4s-4 22-16 24c-6 1-10-1-13-4l-8 8-5-5 8-8c-2-6-1-14 4-19z" fill="#c25e1c"/>
+      <path d="M114 80c6-4 14-3 17 2" stroke="#e08a3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="94" cy="111" r="3.5" fill="#f3e6cf"/>
+      <!-- curry -->
+      <ellipse cx="82" cy="124" rx="13" ry="9" fill="#e7a137"/>
+      <!-- long beans -->
+      <path d="M106 124l16-10M110 130l17-9M114 135l14-7" stroke="#3f8f3a" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="frame">
+      <circle cx="100" cy="100" r="72" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2" stroke-dasharray="5 5"/>
+      <g fill="none" stroke="#ff5e36" stroke-width="4" stroke-linecap="round">
+        <path d="M16 50V26a10 10 0 0 1 10-10h24"/>
+        <path d="M150 16h24a10 10 0 0 1 10 10v24"/>
+        <path d="M184 150v24a10 10 0 0 1-10 10h-24"/>
+        <path d="M50 184H26a10 10 0 0 1-10-10v-24"/>
+      </g>
+    </g>
+    <filter id="blurShot" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3.6"/>
+    </filter>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <header class="topbar">
+    <a href="/" class="icon-btn" aria-label="Kembali">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
     </a>
+    <div class="topbar-title">
+      <h1><span data-lang="bm">Cara guna</span><span data-lang="en" style="display:none;">How to use</span></h1>
+      <p class="dyn-restaurant-name"></p>
+    </div>
     <div class="lang-toggle">
       <button type="button" class="lang-btn active" id="lang-bm" onclick="setLanguage('bm')">BM</button>
       <button type="button" class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
     </div>
-  </nav>
+  </header>
 
-  <main class="content-card">
-    <h1 class="page-title">
-      <span data-lang="bm">Panduan Penggunaan</span>
-      <span data-lang="en" style="display:none;">User Guide</span>
-    </h1>
-
-    <!-- STEP 1 -->
-    <div class="step-item">
-      <div class="step-num-badge">1</div>
-      <div class="step-body">
-        <h2 class="step-title">
-          <span data-lang="bm">Pilih Lauk Yang Anda Mahu</span>
-          <span data-lang="en" style="display:none;">Select Your Desired Dishes</span>
-        </h2>
-        <p class="step-desc">
-          <span data-lang="bm">
-            Ambil nasi dan susun lauk-pauk pilihan anda. Pastikan setiap jenis lauk diletakkan secara jelas dan tidak bertindih sepenuhnya sebelum mengambil foto.
-          </span>
-          <span data-lang="en" style="display:none;">
-            Serve your rice and select your dishes. Ensure every dish and portion is placed clearly without overlapping before taking the photo.
-          </span>
-        </p>
-      </div>
+  <section class="hero">
+    <div class="hero-art">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Pinggan dalam bingkai kamera">
+        <use href="#table"/><use href="#plate"/><use href="#frame"/>
+      </svg>
     </div>
-
-    <!-- STEP 2 -->
-    <div class="step-item">
-      <div class="step-num-badge">2</div>
-      <div class="step-body">
-        <h2 class="step-title">
-          <span data-lang="bm">Tap NFC Atau Imbas QR Di Meja</span>
-          <span data-lang="en" style="display:none;">Tap NFC Or Scan QR At Table</span>
-        </h2>
-        <p class="step-desc">
-          <span data-lang="bm">
-            Tahniah, anda berjaya untuk langkah kedua.
-          </span>
-          <span data-lang="en" style="display:none;">
-            Congrats, you just did step 2.
-          </span>
-        </p>
-      </div>
-    </div>
-
-    <!-- STEP 3 -->
-    <div class="step-item">
-      <div class="step-num-badge">3</div>
-      <div class="step-body">
-        <h2 class="step-title">
-          <span data-lang="bm">Imbas Makanan / Lauk Yang Anda Ambil</span>
-          <span data-lang="en" style="display:none;">Scan The Food / Dishes You Selected</span>
-        </h2>
-        <p class="step-desc">
-          <span data-lang="bm">
-            Arahkan kamera tepat ke pinggan anda mengikut panduan sudut di bawah, kemudian tekan butang <strong>"Capture Plate"</strong>. Sistem AI akan mengecam setiap jenis lauk dan menjana bil anda secara automatik dalam beberapa saat.
-          </span>
-          <span data-lang="en" style="display:none;">
-            Aim your camera directly at your plate following the angle guide below, then tap <strong>"Capture Plate"</strong>. The AI system will detect each dish and generate your bill automatically in seconds.
-          </span>
-        </p>
-
-        <!-- BETUL VS SALAH -->
-        <div class="angle-guide-grid">
-          <!-- Betul -->
-          <div class="angle-card correct">
-            <span class="angle-badge correct">
-              <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-              <span data-lang="bm">Betul! (dari atas)</span>
-              <span data-lang="en" style="display:none;">Correct! (top-down)</span>
-            </span>
-            <div class="angle-vis">
-              <svg width="150" height="54" viewBox="0 0 150 54" fill="none">
-                <!-- Phone overhead 90 deg -->
-                <rect x="52" y="4" width="46" height="20" rx="4" fill="#0f172a" stroke="#16a34a" stroke-width="2"/>
-                <circle cx="75" cy="14" r="3" fill="#86efac"/>
-                <!-- Ray cone -->
-                <path d="M56 24L38 46M94 24L112 46" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
-                <!-- Plate -->
-                <ellipse cx="75" cy="46" rx="42" ry="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-                <circle cx="63" cy="46" r="3" fill="#ea580c"/>
-                <circle cx="75" cy="45" r="3.5" fill="#ca8a04"/>
-                <circle cx="87" cy="46" r="3" fill="#15803d"/>
-              </svg>
-            </div>
-            <div class="angle-card-title">
-              <span data-lang="bm">Sudut 90° Dari Atas</span>
-              <span data-lang="en" style="display:none;">90° Top-Down Angle</span>
-            </div>
-            <p class="angle-card-desc">
-              <span data-lang="bm">
-                Pegang telefon secara mendatar terus di atas pinggan supaya keseluruhan pinggan dan semua lauk kelihatan dalam skrin.
-              </span>
-              <span data-lang="en" style="display:none;">
-                Hold your phone flat directly above the plate so the whole plate and every dish is visible on screen.
-              </span>
-            </p>
-          </div>
-
-          <!-- Salah -->
-          <div class="angle-card wrong">
-            <span class="angle-badge wrong">
-              <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
-              <span data-lang="bm">Salah! (dari sisi)</span>
-              <span data-lang="en" style="display:none;">Wrong! (from side)</span>
-            </span>
-            <div class="angle-vis">
-              <svg width="150" height="54" viewBox="0 0 150 54" fill="none">
-                <!-- Phone tilted side -->
-                <rect x="96" y="10" width="42" height="18" rx="4" transform="rotate(-25 96 10)" fill="#0f172a" stroke="#dc2626" stroke-width="2"/>
-                <!-- Ray cone angled -->
-                <path d="M92 24L48 45M120 38L80 48" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>
-                <!-- Plate -->
-                <ellipse cx="58" cy="46" rx="38" ry="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-                <circle cx="48" cy="46" r="3" fill="#991b1b"/>
-              </svg>
-            </div>
-            <div class="angle-card-title">
-              <span data-lang="bm">Sudut Condong / Sisi</span>
-              <span data-lang="en" style="display:none;">Tilted / Side Angle</span>
-            </div>
-            <p class="angle-card-desc">
-              <span data-lang="bm">
-                Mengambil foto dari tepi atau sudut rendah menyebabkan lauk di bahagian belakang terlindung dan tidak dapat dikesan oleh AI.
-              </span>
-              <span data-lang="en" style="display:none;">
-                Capturing from the side or a low angle hides dishes placed at the back, preventing AI from detecting them.
-              </span>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- STEP 4 -->
-    <div class="step-item">
-      <div class="step-num-badge">4</div>
-      <div class="step-body">
-        <h2 class="step-title">
-          <span data-lang="bm">Buat Pembayaran</span>
-          <span data-lang="en" style="display:none;">Make Payment</span>
-        </h2>
-        <ul class="step-checklist">
-          <li>
-            <span data-lang="bm">Semak senarai lauk dan jumlah bil, pastikan sama seperti apa yang dipinggan anda.</span>
-            <span data-lang="en" style="display:none;">Review the dish list and total bill, make sure it matches what is on your plate.</span>
-          </li>
-          <li>
-            <span data-lang="bm">Masukkan nombor telefon dan emel jika mahu resit dihantar melalui emel.</span>
-            <span data-lang="en" style="display:none;">Enter your phone number and email if you want the receipt sent via email.</span>
-          </li>
-          <li>
-            <span data-lang="bm">Lakukan pembayaran, kami terima: Touch &apos;n Go eWallet, GrabPay, Boost, DuitNow QR (Akan datang), Visa &amp; Mastercard.</span>
-            <span data-lang="en" style="display:none;">Complete payment, we accept: Touch &apos;n Go eWallet, GrabPay, Boost, DuitNow QR (Coming soon), Visa &amp; Mastercard.</span>
-          </li>
-        </ul>
-
-        <!-- Payment methods list -->
-        <div style="margin-top:0.85rem;">
-          <div class="payment-methods-grid">
-            <span class="pay-pill"><span class="pay-pill-dot"></span>Touch &apos;n Go eWallet</span>
-            <span class="pay-pill"><span class="pay-pill-dot"></span>GrabPay</span>
-            <span class="pay-pill"><span class="pay-pill-dot"></span>Boost</span>
-            <span class="pay-pill" style="opacity:0.85;"><span class="pay-pill-dot" style="background:#94a3b8;"></span>DuitNow QR <span style="font-size:0.72rem; color:#64748b; font-weight:600; margin-left:2px;">(Coming soon)</span></span>
-            <span class="pay-pill"><span class="pay-pill-dot"></span>Visa &amp; Mastercard</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- NEED HELP -->
-    <div class="help-block">
-      <div style="font-weight:700; color:#0f172a; margin-bottom:0.35rem;">
-        <span data-lang="bm">Perlukan Bantuan?</span>
-        <span data-lang="en" style="display:none;">Need Assistance?</span>
-      </div>
+    <div>
+      <h2>
+        <span data-lang="bm">Imbas pinggan &amp; bayar sendiri</span>
+        <span data-lang="en" style="display:none;">Scan your plate &amp; pay yourself</span>
+      </h2>
       <p>
-        <span data-lang="bm">
-          Jika kamera telefon anda tidak dapat diaktifkan, bil memerlukan pembetulan, atau anda ingin membuat pembayaran secara tunai, sila terus ke <strong>kaunter fizikal Gerai TakCakap</strong>. Kakitangan kami sentiasa sedia membantu anda.
-        </span>
-        <span data-lang="en" style="display:none;">
-          If your device camera cannot open, your bill needs adjustment, or you prefer to pay with cash, please proceed directly to the <strong>physical cashier counter at Gerai TakCakap</strong>. Our staff is always ready to assist you.
-        </span>
+        <span data-lang="bm">AI kenal pasti lauk anda dan sediakan bil dalam beberapa saat.</span>
+        <span data-lang="en" style="display:none;">AI recognises your dishes and prepares your bill in seconds.</span>
+      </p>
+      <div class="step-chips">
+        <span class="step-chip"><span data-lang="bm">1 Pilih</span><span data-lang="en" style="display:none;">1 Pick</span></span>
+        <span class="step-chip"><span data-lang="bm">2 Buka</span><span data-lang="en" style="display:none;">2 Open</span></span>
+        <span class="step-chip"><span data-lang="bm">3 Imbas</span><span data-lang="en" style="display:none;">3 Scan</span></span>
+        <span class="step-chip"><span data-lang="bm">4 Bayar</span><span data-lang="en" style="display:none;">4 Pay</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-label"><span data-lang="bm">Langkah demi langkah</span><span data-lang="en" style="display:none;">Step by step</span></div>
+
+  <!-- STEP 1 -->
+  <article class="step-card">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <h2 class="step-title"><span data-lang="bm">Pilih lauk yang anda mahu</span><span data-lang="en" style="display:none;">Pick the dishes you want</span></h2>
+        <p class="step-desc">
+          <span data-lang="bm">Ambil nasi dan lauk pilihan. Susun supaya setiap lauk nampak jelas dan <strong>tidak bertindih</strong> antara satu sama lain.</span>
+          <span data-lang="en" style="display:none;">Take your rice and dishes. Arrange them so every dish is clearly visible and <strong>not stacked</strong> on top of another.</span>
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 2 -->
+  <article class="step-card">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <h2 class="step-title">
+          <span data-lang="bm">Tap NFC atau imbas QR di meja</span><span data-lang="en" style="display:none;">Tap NFC or scan the QR at your table</span>
+          <span class="here-tag"><span data-lang="bm">Anda di sini</span><span data-lang="en" style="display:none;">You're here</span></span>
+        </h2>
+        <p class="step-desc">
+          <span data-lang="bm">Halaman pengimbas akan terbuka di telefon anda. Benarkan akses kamera bila diminta.</span>
+          <span data-lang="en" style="display:none;">The scanner page opens on your phone. Allow camera access when asked.</span>
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 3 -->
+  <article class="step-card">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <h2 class="step-title"><span data-lang="bm">Imbas pinggan dari atas</span><span data-lang="en" style="display:none;">Scan the plate from above</span></h2>
+        <p class="step-desc">
+          <span data-lang="bm">Pegang telefon <strong>rata, terus di atas pinggan</strong>. Pastikan seluruh pinggan berada dalam bulatan, kemudian tekan <strong>Imbas pinggan</strong>.</span>
+          <span data-lang="en" style="display:none;">Hold your phone <strong>flat, directly above the plate</strong>. Fit the whole plate inside the circle, then tap <strong>Imbas pinggan</strong>.</span>
+        </p>
+      </div>
+    </div>
+    <div class="angle-row">
+      <div class="angle-box">
+        <svg viewBox="0 0 160 100" role="img" aria-label="Telefon rata di atas pinggan">
+          <path d="M18 84H142" stroke="#c9bfb3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M44 84c4-7 68-7 72 0z" fill="#ffffff" stroke="#d8cfc3" stroke-width="2"/>
+          <ellipse cx="80" cy="78" rx="22" ry="4" fill="#e7a137"/>
+          <path d="M60 22L40 80M100 22L120 80" stroke="#ff5e36" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <rect x="54" y="13" width="52" height="10" rx="3" fill="#2b2725"/>
+          <circle cx="80" cy="23" r="2.2" fill="#ff5e36"/>
+          <text x="114" y="21" font-size="10" font-weight="700" fill="#d4481a" font-family="inherit">90°</text>
+        </svg>
+        <div class="angle-cap"><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Rata dari atas</span><span data-lang="en" style="display:none;">Flat, from above</span></span></div>
+      </div>
+      <div class="angle-box">
+        <svg viewBox="0 0 160 100" role="img" aria-label="Telefon condong dari sisi">
+          <path d="M18 84H142" stroke="#c9bfb3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M30 84c4-7 68-7 72 0z" fill="#ffffff" stroke="#d8cfc3" stroke-width="2"/>
+          <ellipse cx="66" cy="78" rx="22" ry="4" fill="#e7a137"/>
+          <path d="M118 40L46 76M128 58L92 80" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <rect x="116" y="30" width="44" height="10" rx="3" fill="#2b2725" transform="rotate(55 122 40)"/>
+        </svg>
+        <div class="angle-cap"><span class="mark no"><svg><use href="#i-x"/></svg></span><span><span data-lang="bm">Condong dari sisi</span><span data-lang="en" style="display:none;">Tilted from the side</span></span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 4 -->
+  <article class="step-card">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <h2 class="step-title"><span data-lang="bm">Semak bil &amp; bayar</span><span data-lang="en" style="display:none;">Check your bill &amp; pay</span></h2>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Semak senarai lauk dan jumlah, pastikan sama dengan pinggan anda.</span><span data-lang="en" style="display:none;">Check the dish list and total match what is on your plate.</span></span></li>
+      <li><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Masukkan emel jika mahu resit dihantar. Daftar masuk untuk kumpul mata ganjaran.</span><span data-lang="en" style="display:none;">Add your email to get the receipt. Sign in to collect reward points.</span></span></li>
+      <li><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Bayar terus di telefon anda.</span><span data-lang="en" style="display:none;">Pay right on your phone.</span></span></li>
+    </ul>
+    <div class="pay-pills">
+      <span class="pay-pill"><i></i>Touch &apos;n Go eWallet</span>
+      <span class="pay-pill"><i></i>GrabPay</span>
+      <span class="pay-pill"><i></i>Boost</span>
+      <span class="pay-pill"><i></i>Visa &amp; Mastercard</span>
+      <span class="pay-pill soon"><i></i>DuitNow QR <span data-lang="bm">(akan datang)</span><span data-lang="en" style="display:none;">(coming soon)</span></span>
+    </div>
+  </article>
+
+  <div class="section-label"><span data-lang="bm">Contoh gambar</span><span data-lang="en" style="display:none;">Photo examples</span></div>
+
+  <section class="example-good">
+    <div class="shot">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Contoh betul">
+        <use href="#table"/><use href="#plate"/><use href="#frame"/>
+      </svg>
+      <span class="shot-badge ok"><svg><use href="#i-check"/></svg><span data-lang="bm">Betul</span><span data-lang="en" style="display:none;">Correct</span></span>
+    </div>
+    <div>
+      <div class="good-title"><span data-lang="bm">Gambar yang baik</span><span data-lang="en" style="display:none;">A good photo</span></div>
+      <ul class="good-list">
+        <li><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Seluruh pinggan dalam bulatan</span><span data-lang="en" style="display:none;">Whole plate inside the circle</span></span></li>
+        <li><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Diambil terus dari atas</span><span data-lang="en" style="display:none;">Taken straight from above</span></span></li>
+        <li><span class="mark ok"><svg><use href="#i-check"/></svg></span><span><span data-lang="bm">Terang dan tidak kabur</span><span data-lang="en" style="display:none;">Bright and sharp</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="example-grid">
+    <div class="example-card">
+      <div class="shot">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Dari sisi">
+          <use href="#table"/>
+          <g transform="translate(100 146) scale(1 0.38) translate(-100 -100)"><use href="#plate"/></g>
+          <use href="#frame"/>
+        </svg>
+        <span class="shot-badge no"><svg><use href="#i-x"/></svg><span data-lang="bm">Elak</span><span data-lang="en" style="display:none;">Avoid</span></span>
+      </div>
+      <h3><span data-lang="bm">Dari sisi</span><span data-lang="en" style="display:none;">From the side</span></h3>
+      <p><span data-lang="bm">Lauk di belakang terlindung.</span><span data-lang="en" style="display:none;">Dishes at the back get hidden.</span></p>
+    </div>
+
+    <div class="example-card">
+      <div class="shot">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Terlalu gelap">
+          <use href="#table"/><use href="#plate"/>
+          <rect width="200" height="200" fill="#120f0d" opacity="0.72"/>
+          <use href="#frame"/>
+        </svg>
+        <span class="shot-badge no"><svg><use href="#i-x"/></svg><span data-lang="bm">Elak</span><span data-lang="en" style="display:none;">Avoid</span></span>
+      </div>
+      <h3><span data-lang="bm">Terlalu gelap</span><span data-lang="en" style="display:none;">Too dark</span></h3>
+      <p><span data-lang="bm">Cari tempat lebih terang.</span><span data-lang="en" style="display:none;">Move somewhere brighter.</span></p>
+    </div>
+
+    <div class="example-card">
+      <div class="shot">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Kabur">
+          <g filter="url(#blurShot)"><use href="#table"/><use href="#plate"/></g>
+          <use href="#frame"/>
+        </svg>
+        <span class="shot-badge no"><svg><use href="#i-x"/></svg><span data-lang="bm">Elak</span><span data-lang="en" style="display:none;">Avoid</span></span>
+      </div>
+      <h3><span data-lang="bm">Kabur</span><span data-lang="en" style="display:none;">Blurry</span></h3>
+      <p><span data-lang="bm">Pegang telefon dengan stabil.</span><span data-lang="en" style="display:none;">Hold your phone steady.</span></p>
+    </div>
+
+    <div class="example-card">
+      <div class="shot">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Terlalu dekat">
+          <use href="#table"/>
+          <g transform="translate(118 122) scale(1.85) translate(-100 -100)"><use href="#plate"/></g>
+          <use href="#frame"/>
+        </svg>
+        <span class="shot-badge no"><svg><use href="#i-x"/></svg><span data-lang="bm">Elak</span><span data-lang="en" style="display:none;">Avoid</span></span>
+      </div>
+      <h3><span data-lang="bm">Terlalu dekat</span><span data-lang="en" style="display:none;">Too close</span></h3>
+      <p><span data-lang="bm">Sebahagian lauk terpotong.</span><span data-lang="en" style="display:none;">Some dishes get cut off.</span></p>
+    </div>
+
+    <div class="example-card">
+      <div class="shot">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Terlalu jauh">
+          <use href="#table"/>
+          <g transform="translate(100 100) scale(0.42) translate(-100 -100)"><use href="#plate"/></g>
+          <use href="#frame"/>
+        </svg>
+        <span class="shot-badge no"><svg><use href="#i-x"/></svg><span data-lang="bm">Elak</span><span data-lang="en" style="display:none;">Avoid</span></span>
+      </div>
+      <h3><span data-lang="bm">Terlalu jauh</span><span data-lang="en" style="display:none;">Too far</span></h3>
+      <p><span data-lang="bm">Dekatkan sehingga pinggan penuh dalam bulatan.</span><span data-lang="en" style="display:none;">Move closer so the plate fills the circle.</span></p>
+    </div>
+
+    <div class="example-card">
+      <div class="shot">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Gambar dari skrin">
+          <use href="#table"/>
+          <rect x="34" y="30" width="132" height="140" rx="16" fill="#1f1c1b"/>
+          <rect x="42" y="40" width="116" height="120" rx="8" fill="#e9dccb"/>
+          <g transform="translate(100 100) scale(0.78) translate(-100 -100)"><use href="#plate"/></g>
+          <path d="M42 120L118 40H158L76 160H42z" fill="#ffffff" opacity="0.22"/>
+          <use href="#frame"/>
+        </svg>
+        <span class="shot-badge no"><svg><use href="#i-x"/></svg><span data-lang="bm">Elak</span><span data-lang="en" style="display:none;">Avoid</span></span>
+      </div>
+      <h3><span data-lang="bm">Skrin atau gambar</span><span data-lang="en" style="display:none;">Screen or poster</span></h3>
+      <p><span data-lang="bm">Imbas makanan sebenar sahaja.</span><span data-lang="en" style="display:none;">Scan real food only.</span></p>
+    </div>
+  </div>
+
+  <section class="help-card">
+    <div class="help-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+    </div>
+    <div>
+      <h3><span data-lang="bm">Perlukan bantuan?</span><span data-lang="en" style="display:none;">Need help?</span></h3>
+      <p>
+        <span data-lang="bm">Jika kamera tidak dapat dibuka, bil perlu dibetulkan, atau anda mahu bayar tunai, sila ke <strong>kaunter kami</strong>. Staf kami sedia membantu.</span>
+        <span data-lang="en" style="display:none;">If your camera won't open, your bill needs fixing, or you'd like to pay cash, please go to <strong>our counter</strong>. Our staff are happy to help.</span>
       </p>
     </div>
+  </section>
 
-    <div style="margin-top:1.5rem;">
-      <a href="/" class="btn-primary">
-        <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        <span data-lang="bm">Buka Pengimbas Pinggan</span>
-        <span data-lang="en" style="display:none;">Open Plate Scanner</span>
-      </a>
-    </div>
-  </main>
+  <a href="/" class="cta">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+    <span data-lang="bm">Mula imbas pinggan</span><span data-lang="en" style="display:none;">Start scanning</span>
+  </a>
 
-  <footer class="quick-links-footer">
+  <footer class="footer">
     <div class="footer-links">
-      <a href="/privacy" class="footer-link"><span data-lang="bm">Dasar Privasi</span><span data-lang="en" style="display:none;">Privacy Policy</span></a>
+      <a href="/privacy"><span data-lang="bm">Dasar Privasi</span><span data-lang="en" style="display:none;">Privacy Policy</span></a>
       <span class="dot">•</span>
-      <a href="/terms" class="footer-link"><span data-lang="bm">Terma &amp; Syarat</span><span data-lang="en" style="display:none;">Terms &amp; Conditions</span></a>
+      <a href="/terms"><span data-lang="bm">Terma &amp; Syarat</span><span data-lang="en" style="display:none;">Terms &amp; Conditions</span></a>
       <span class="dot">•</span>
-      <a href="/payment-policy" class="footer-link"><span data-lang="bm">Polisi Pembayaran</span><span data-lang="en" style="display:none;">Payment Policy</span></a>
+      <a href="/payment-policy"><span data-lang="bm">Polisi Pembayaran</span><span data-lang="en" style="display:none;">Payment Policy</span></a>
       <span class="dot">•</span>
-      <a href="/contact" class="footer-link"><span data-lang="bm">Hubungi Kami</span><span data-lang="en" style="display:none;">Contact Us</span></a>
+      <a href="/contact"><span data-lang="bm">Hubungi Kami</span><span data-lang="en" style="display:none;">Contact Us</span></a>
       <span class="dot">•</span>
-      <a href="/about" class="footer-link"><span data-lang="bm">Tentang Kami</span><span data-lang="en" style="display:none;">About Us</span></a>
+      <a href="/about"><span data-lang="bm">Tentang Kami</span><span data-lang="en" style="display:none;">About Us</span></a>
       <span class="dot">•</span>
-      <a href="/pricelist" class="footer-link"><span data-lang="bm">Senarai Harga</span><span data-lang="en" style="display:none;">Menu Prices</span></a>
-      <span class="dot">•</span>
-      <a href="/guide" class="footer-link"><span data-lang="bm">Panduan</span><span data-lang="en" style="display:none;">How to Use</span></a>
+      <a href="/pricelist"><span data-lang="bm">Senarai Harga</span><span data-lang="en" style="display:none;">Menu Prices</span></a>
     </div>
     <div class="footer-brand">
       &copy; 2026 <span class="dyn-restaurant-name">Gerai TakCakap</span> &bull; <span class="dyn-company-name">De Warisan Ibunda Enterprise</span>
@@ -593,37 +772,36 @@ body {
 function setLanguage(lang) {
   try { localStorage.setItem('prism_lang', lang); } catch (e) {}
   document.querySelectorAll('[data-lang]').forEach(el => {
-    if (el.getAttribute('data-lang') === lang) {
-      el.style.display = '';
-    } else {
-      el.style.display = 'none';
-    }
+    el.style.display = el.getAttribute('data-lang') === lang ? '' : 'none';
   });
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   const btn = document.getElementById('lang-' + lang);
   if (btn) btn.classList.add('active');
   document.documentElement.lang = (lang === 'bm') ? 'ms' : 'en';
+  document.title = (lang === 'bm' ? 'Cara Guna' : 'How to Use') + (window._restName ? ' | ' + window._restName : '');
+}
+
+function applyRestaurantName(name) {
+  if (!name) return;
+  window._restName = name;
+  document.querySelectorAll('.dyn-restaurant-name').forEach(el => el.textContent = name);
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'bm';
+  document.title = (lang === 'bm' ? 'Cara Guna' : 'How to Use') + ' | ' + name;
 }
 
 function initProfile() {
+  try { applyRestaurantName(localStorage.getItem('afrc_restaurant_name') || ''); } catch (e) {}
   fetch('/api/public-profile')
     .then(r => r.json())
     .then(data => {
       if (!data) return;
-      const rName = data.restaurant_name || 'Gerai TakCakap';
-      const cName = data.company_name || 'De Warisan Ibunda Enterprise';
-      const bReg = data.business_reg_number || '';
-
-      document.querySelectorAll('.dyn-restaurant-name').forEach(el => el.textContent = rName);
-      document.querySelectorAll('.dyn-company-name').forEach(el => el.textContent = cName);
-      document.querySelectorAll('.dyn-business-reg').forEach(el => {
-        if (bReg) {
-          el.textContent = bReg;
-          el.style.display = '';
-        } else {
-          el.style.display = 'none';
-        }
-      });
+      if (data.restaurant_name) {
+        applyRestaurantName(data.restaurant_name);
+        try { localStorage.setItem('afrc_restaurant_name', data.restaurant_name); } catch (e) {}
+      }
+      if (data.company_name) {
+        document.querySelectorAll('.dyn-company-name').forEach(el => el.textContent = data.company_name);
+      }
     })
     .catch(() => {});
 }
