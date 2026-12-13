@@ -16,8 +16,7 @@
   --ink: #1f1a17;
   --ink-soft: #4b4540;
   --line: #ece5dc;
-  --green: #075e27;
-  --green-hover: #064d20;
+  --orange-hover: #f04e26;
   --orange: #ff5e36;
   --orange-ink: #d4481a;
   --orange-soft: #fdeee4;
@@ -95,7 +94,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22a554;
+  background: var(--orange);
   flex-shrink: 0;
 }
 .status-dot.closed { background: #dc2626; }
@@ -232,7 +231,7 @@ body {
   position: absolute;
   width: 20%;
   height: 20%;
-  border: 3px solid #0a7a33;
+  border: 3px solid var(--orange);
 }
 .scan-frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; }
 .scan-frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; }
@@ -244,18 +243,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
+  pointer-events: none;
 }
 .camera-placeholder .cam-circle {
   width: 57%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  padding: 0 8%;
+  text-align: center;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  font-weight: 600;
   font-weight: 500;
 }
 video, canvas {
@@ -305,19 +310,19 @@ video, canvas {
 .btn.btn-scan {
   min-height: 60px;
   border-radius: 20px;
-  background: var(--green);
+  background: var(--orange);
   font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   gap: 0.65rem;
-  box-shadow: 0 12px 26px -12px rgba(226, 110, 70, 0.55);
+  box-shadow: 0 12px 26px -12px rgba(255, 94, 54, 0.6);
 }
 .btn.btn-scan:hover:not(:disabled) {
-  background: var(--green-hover);
-  box-shadow: 0 14px 28px -12px rgba(226, 110, 70, 0.6);
+  background: var(--orange-hover);
+  box-shadow: 0 14px 28px -12px rgba(255, 94, 54, 0.65);
 }
 .btn.btn-scan:disabled {
-  background: var(--green);
+  background: var(--orange);
   color: #ffffff;
   opacity: 0.7;
   box-shadow: none;
@@ -378,9 +383,9 @@ video, canvas {
   right: 0;
   height: 3px;
   z-index: 2;
-  background: linear-gradient(90deg, transparent, #2fbf62, transparent);
+  background: linear-gradient(90deg, transparent, var(--orange), transparent);
   animation: scanLine 2s ease-in-out infinite alternate;
-  box-shadow: 0 0 12px rgba(47, 191, 98, 0.8);
+  box-shadow: 0 0 12px rgba(255, 94, 54, 0.8);
 }
 @keyframes scanLine {
   0% { top: 5%; }
@@ -1199,7 +1204,7 @@ video, canvas {
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
 </div>
 <div class="camera-placeholder" id="camPlaceholder">
-  <div class="cam-circle">Paparan kamera</div>
+  <div class="cam-circle">Pastikan pinggan dalam bulatan</div>
 </div>
 <video autoplay="" playsinline="" muted="" id="video" style="display:none;"></video>
 <canvas id="canvas" style="display:none;"></canvas>
@@ -1949,7 +1954,6 @@ async function openMainRearCamera() {
 function attachStreamToVideo(mediaStream) {
   stream = mediaStream;
   video.srcObject = stream;
-  camPlaceholder.style.display = "none";
   canvas.style.display = "none";
   video.style.display = "block";
   videoBox.classList.add("scanner-active");
