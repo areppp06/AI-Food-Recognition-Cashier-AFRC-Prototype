@@ -5,12 +5,14 @@ __pycache__/
 AI_model.env
 cloudflare.env
 curlec.env
+payment.env
 rate-limit.env
 restaurant.env
 env/.env
 env/AI_model.env
 env/cloudflare.env
 env/curlec.env
+env/payment.env
 env/rate-limit.env
 env/restaurant.env
 *.db
