@@ -206,24 +206,9 @@ body {
   margin: 0 auto 1rem;
   cursor: pointer;
 }
-.cam-hint {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  padding: 0.5rem 0.95rem;
-  border-radius: 999px;
-  background: rgba(24, 21, 20, 0.82);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-}
 .scan-frame {
   position: absolute;
-  inset: 18.5%;
+  inset: 8%;
   z-index: 2;
   pointer-events: none;
 }
@@ -247,11 +232,11 @@ body {
   pointer-events: none;
 }
 .camera-placeholder .cam-circle {
-  width: 57%;
+  width: 72%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: 2px dashed rgba(255, 255, 255, 0.6);
-  padding: 0 8%;
+  padding: 0 14%;
   text-align: center;
   line-height: 1.35;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
@@ -1198,7 +1183,6 @@ video, canvas {
   <a href="/pay" id="retakeBackLink">Back to Bill</a>
 </div>
 <div class="video-container" id="videoBox">
-<div class="cam-hint">Letak pinggan di dalam bingkai</div>
 <div class="scan-frame" aria-hidden="true">
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
 </div>
