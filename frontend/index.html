@@ -124,7 +124,7 @@ body {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 22px;
-  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
   margin-bottom: 1rem;
 }
 .loyalty-avatar {
@@ -145,7 +145,7 @@ body {
   flex: 1;
 }
 .loyalty-hi {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: #6b635c;
   white-space: nowrap;
@@ -171,12 +171,12 @@ body {
 .loyalty-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.75rem 1rem;
-  border-radius: 16px;
+  gap: 0.35rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 12px;
   background: var(--orange-soft);
   color: var(--orange-ink);
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -184,6 +184,8 @@ body {
   transition: background 0.15s ease;
 }
 .loyalty-cta:hover { background: #fbe2d2; }
+.loyalty-cta svg { width: 16px; height: 16px; flex-shrink: 0; }
+.loyalty-cta.no-icon svg { display: none; }
 
 .camera-card {
   width: 100%;
@@ -2321,10 +2323,12 @@ function showBill(data) {
       txt.textContent = "Tebus ganjaran";
     } else if (data.unclaimed && data.unclaimed.has_unclaimed && data.unclaimed.points > 0) {
       const uPts = Number(data.unclaimed.points).toLocaleString("en-US");
+      pill.classList.add("no-icon");
       titleEl.textContent = `Bil #${data.unclaimed.bill_number || ""} belum dituntut`;
       subEl.innerHTML = `+${esc(uPts)} <small>mata</small>`;
       txt.textContent = "Tuntut mata";
     } else {
+      pill.classList.add("no-icon");
       titleEl.textContent = "Daftar masuk untuk kupon";
       subEl.innerHTML = rate > 0 ? `${esc(rate)} <small>mata / RM1</small>` : "Kumpul mata";
       txt.textContent = "Daftar masuk";
