@@ -11,10 +11,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #f9f5f0;
+  --ink: #1f1a17;
+  --ink-soft: #4b4540;
+  --line: #ece5dc;
+  --green: #075e27;
+  --green-hover: #064d20;
+  --orange: #ff5e36;
+  --orange-ink: #d4481a;
+  --orange-soft: #fdeee4;
+  --cam: #2b2725;
+}
 html {
   overflow-x: hidden;
   width: 100%;
-  background: #dde4ee;
+  background: #efe8df;
 }
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -23,8 +35,8 @@ body {
   height: 100dvh;
   margin: 0;
   padding: 0;
-  background: #dde4ee;
-  color: #0f172a;
+  background: #efe8df;
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -34,12 +46,12 @@ body {
 .mobile-phone-frame {
   width: 100%;
   max-width: 390px;
-  height: calc(100vh - 84px);
-  height: calc(100dvh - 84px - env(safe-area-inset-bottom));
+  height: calc(100vh - 92px);
+  height: calc(100dvh - 92px - env(safe-area-inset-bottom));
   margin: 0 auto;
-  padding: 1rem 0.9rem 1.25rem;
-  background: #f8fafc;
-  box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+  padding: 1.25rem 1.25rem 1.25rem;
+  background: var(--cream);
+  box-shadow: 0 0 40px rgba(31, 26, 23, 0.08);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -47,49 +59,204 @@ body {
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Header */
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+.home-header-text {
+  min-width: 0;
+}
+.home-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.62rem;
+}
+.home-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a554;
+  flex-shrink: 0;
+}
+.status-dot.closed { background: #dc2626; }
+.status-dot.unknown { background: #c8bfb5; }
+.help-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.help-btn:hover { background: #fbf8f4; }
+
+/* Loyalty card */
+.loyalty-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+.loyalty-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: none;
+}
+.loyalty-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.loyalty-text {
+  min-width: 0;
+  flex: 1;
+}
+.loyalty-hi {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #6b635c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loyalty-main {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+.loyalty-main small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.loyalty-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.loyalty-cta:hover { background: #fbe2d2; }
+
 .camera-card {
   width: 100%;
   max-width: 100%;
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 1.15rem;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
   text-align: center;
-  margin-bottom: 1.25rem;
   position: relative;
-  overflow: hidden;
 }
 
 .video-container {
   position: relative;
   width: 100%;
-  max-width: calc(440px * 4 / 3);
-  aspect-ratio: 4 / 3;
-  max-height: 440px;
-  background: #0f172a;
-  border-radius: 18px;
+  aspect-ratio: 1 / 1;
+  max-height: 58dvh;
+  background: var(--cam);
+  border-radius: 28px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 1.1rem;
+  margin: 0 auto 1rem;
+  cursor: pointer;
 }
+.cam-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(24, 21, 20, 0.82);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.scan-frame {
+  position: absolute;
+  inset: 18.5%;
+  z-index: 2;
+  pointer-events: none;
+}
+.scan-frame .corner {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  border: 3px solid #0a7a33;
+}
+.scan-frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; }
+.scan-frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; }
+.scan-frame .bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 14px; }
+.scan-frame .br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; }
 .camera-placeholder {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  color: #94a3b8;
-  font-size: 0.9rem;
+  justify-content: center;
   z-index: 1;
 }
-.camera-placeholder svg {
-  width: 48px;
-  height: 48px;
-  stroke: #64748b;
-  stroke-width: 1.5;
-  fill: none;
+.camera-placeholder .cam-circle {
+  width: 57%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 video, canvas {
   position: absolute;
@@ -97,36 +264,36 @@ video, canvas {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  border-radius: 18px;
+  border-radius: 28px;
 }
 
-/* Modern Rounded Buttons */
+/* Quick action buttons */
 .learn-guide-wrap {
-  text-align: center;
-  margin: -0.35rem 0 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1rem;
 }
 .learn-guide-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 56px;
+  padding: 0 0.75rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--ink);
   text-decoration: none;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
-  background: rgba(241, 245, 249, 0.85);
-  border: 1px solid #e2e8f0;
-  transition: all 0.2s ease;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
+.learn-guide-link svg { color: #6b635c; flex-shrink: 0; }
 .learn-guide-link:hover {
-  color: #ff5e36;
-  border-color: #ff5e36;
-  background: #fff5f2;
+  background: #fbf8f4;
+  border-color: #ddd3c7;
 }
 .controls-group {
   display: flex;
@@ -134,6 +301,26 @@ video, canvas {
   gap: 0.65rem;
   justify-content: center;
   width: 100%;
+}
+.btn.btn-scan {
+  min-height: 60px;
+  border-radius: 20px;
+  background: var(--green);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  gap: 0.65rem;
+  box-shadow: 0 12px 26px -12px rgba(226, 110, 70, 0.55);
+}
+.btn.btn-scan:hover:not(:disabled) {
+  background: var(--green-hover);
+  box-shadow: 0 14px 28px -12px rgba(226, 110, 70, 0.6);
+}
+.btn.btn-scan:disabled {
+  background: var(--green);
+  color: #ffffff;
+  opacity: 0.7;
+  box-shadow: none;
 }
 .btn {
   display: inline-flex;
@@ -190,9 +377,10 @@ video, canvas {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, transparent, #ff5e36, transparent);
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, #2fbf62, transparent);
   animation: scanLine 2s ease-in-out infinite alternate;
-  box-shadow: 0 0 12px #ff5e36;
+  box-shadow: 0 0 12px rgba(47, 191, 98, 0.8);
 }
 @keyframes scanLine {
   0% { top: 5%; }
@@ -873,7 +1061,7 @@ video, canvas {
   padding: 1.5rem 0.5rem 0.5rem;
   text-align: center;
   font-size: 0.72rem;
-  color: #64748b;
+  color: #8a8079;
   line-height: 1.6;
 }
 .quick-links-footer .footer-links {
@@ -885,24 +1073,24 @@ video, canvas {
   margin-bottom: 0.5rem;
 }
 .quick-links-footer .footer-link {
-  color: #64748b;
+  color: #8a8079;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.15s ease;
 }
 .quick-links-footer .footer-link:hover {
-  color: #ff5e36;
+  color: var(--orange);
   text-decoration: underline;
 }
 .quick-links-footer .dot {
-  color: #cbd5e1;
+  color: #d6cdc3;
   font-size: 0.6rem;
 }
 .quick-links-footer .footer-brand {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: #a59c94;
 }
-/* Bottom Liquid Glass Tab Bar */
+/* Bottom Tab Bar */
 .mobile-tab-bar {
   position: fixed;
   left: 50%;
@@ -910,56 +1098,29 @@ video, canvas {
   bottom: 0;
   width: 100%;
   max-width: 390px;
-  height: 84px;
-  height: calc(84px + env(safe-area-inset-bottom));
+  height: 92px;
+  height: calc(92px + env(safe-area-inset-bottom));
   z-index: 80;
-  background: #f8fafc;
-  padding: 0.55rem 0.75rem max(0.65rem, env(safe-area-inset-bottom));
+  background: var(--cream);
+  padding: 0.4rem 0.75rem max(0.65rem, env(safe-area-inset-bottom));
 }
 .mobile-tab-inner {
-  pointer-events: auto;
-  position: relative;
   max-width: 374px;
-  height: 64px;
+  height: 72px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  padding: 0 8px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 0 6px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
-  overflow: visible;
-}
-.lgt-lens {
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 0;
-  border-radius: 999px;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 247, 237, 0.78) 55%, rgba(255, 237, 213, 0.82) 100%);
-  backdrop-filter: blur(12px) saturate(150%);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  box-shadow:
-    0 6px 16px -4px rgba(255, 94, 54, 0.22),
-    0 2px 6px -2px rgba(15, 23, 42, 0.08),
-    inset 0 0 0 1px rgba(255, 94, 54, 0.28),
-    inset 0 2px 2px rgba(255, 255, 255, 0.98),
-    inset 0 -1.5px 2px rgba(255, 94, 54, 0.14);
-  will-change: transform, width;
+  box-shadow: 0 10px 28px -14px rgba(31, 26, 23, 0.18);
 }
 .m-tab-btn {
-  position: relative;
-  z-index: 2;
   border: none;
   background: transparent;
-  color: #94a3b8;
+  color: #4b4540;
   font: inherit;
   height: 100%;
   padding: 0 0.25rem;
@@ -967,39 +1128,55 @@ video, canvas {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
+  gap: 0.3rem;
   cursor: pointer;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.24s ease;
+  transition: color 0.2s ease;
 }
 .m-tab-btn svg {
-  transition: color 0.24s ease, filter 0.24s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: 23px;
+  height: 23px;
 }
 .m-tab-btn span {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 0.74rem;
+  font-weight: 600;
   line-height: 1;
-  color: #94a3b8;
-  opacity: 1;
-  transition: color 0.24s ease;
 }
+.m-tab-btn:hover { color: var(--ink); }
 .m-tab-btn.active {
-  color: #ff5e36;
-}
-.m-tab-btn.active svg {
-  color: #ff5e36;
-  filter: drop-shadow(0 0 5px rgba(255, 94, 54, 0.25));
-  transform: scale(1.04);
+  color: var(--orange);
 }
 .m-tab-btn.active span {
-  color: #ff5e36;
+  font-weight: 700;
 }
 </style>
 </head>
 <body>
 <div class="mobile-phone-frame">
+<header class="home-header">
+  <div class="home-header-text">
+    <h1 class="home-title" id="homeRestaurantName"></h1>
+    <div class="home-subtitle">
+      <span class="status-dot unknown" id="homeStatusDot"></span>
+      <span>Kaunter layan diri<span id="homeStatusText"></span></span>
+    </div>
+  </div>
+  <a href="/guide" class="help-btn" aria-label="Bantuan">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+  </a>
+</header>
+<div class="loyalty-card" id="kioskLoyaltyBar">
+  <a href="/account?view=profile" class="loyalty-avatar" id="kioskLoyaltyAvatar" aria-label="Akaun"></a>
+  <div class="loyalty-text">
+    <div class="loyalty-hi" id="kioskLoyaltyTitle">Ganjaran ahli</div>
+    <div class="loyalty-main" id="kioskLoyaltySub">Daftar masuk</div>
+  </div>
+  <a href="/account" class="loyalty-cta" id="kioskLoyaltyPill">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+    <span id="kioskLoyaltyText">Daftar masuk</span>
+  </a>
+</div>
 <div id="stateLockBox"></div>
 <div class="modal-backdrop" id="voidPromptModal">
   <div class="modal-box">
@@ -1017,9 +1194,12 @@ video, canvas {
   <a href="/pay" id="retakeBackLink">Back to Bill</a>
 </div>
 <div class="video-container" id="videoBox">
+<div class="cam-hint">Letak pinggan di dalam bingkai</div>
+<div class="scan-frame" aria-hidden="true">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+</div>
 <div class="camera-placeholder" id="camPlaceholder">
-<svg viewbox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-<span>Starting camera...</span>
+  <div class="cam-circle">Paparan kamera</div>
 </div>
 <video autoplay="" playsinline="" muted="" id="video" style="display:none;"></video>
 <canvas id="canvas" style="display:none;"></canvas>
@@ -1027,25 +1207,10 @@ video, canvas {
 </div>
 <div class="turnstile-slot" id="recognize-turnstile"></div>
 <div class="controls-group" id="controls">
-
-<button class="btn" disabled="" id="capture">
-<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-      Capture Plate
+<button class="btn btn-scan" disabled="" id="capture">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      Imbas pinggan
     </button>
-  <div id="kioskLoyaltyBar" style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; margin-top:0.15rem; padding:0.55rem 0.75rem 0.55rem 0.85rem; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; box-shadow:0 4px 12px rgba(15,23,42,0.04); text-align:left;">
-    <div style="display:flex; align-items:center; justify-content:flex-start; gap:0.55rem; min-width:0; flex:1;">
-      <span id="kioskLoyaltyIconWrap" style="width:28px; height:28px; border-radius:9px; background:#fff7ed; border:1px solid #ffedd5; color:#ff5e36; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden; font-size:0.75rem; font-weight:800;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-      </span>
-      <div style="min-width:0; text-align:left;">
-        <div id="kioskLoyaltyTitle" style="font-size:0.78rem; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;">Daftar masuk untuk kupon</div>
-        <div id="kioskLoyaltySub" style="font-size:0.69rem; font-weight:600; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;">Earn 10 pts per RM 1 spent</div>
-      </div>
-    </div>
-    <a href="/account" id="kioskLoyaltyPill" style="display:inline-flex; align-items:center; gap:0.35rem; padding:0.42rem 0.82rem; border-radius:999px; background:#0f172a; color:#ffffff; font-size:0.75rem; font-weight:700; text-decoration:none; white-space:nowrap; flex-shrink:0;">
-      <span id="kioskLoyaltyText">Sign In</span>
-    </a>
-  </div>
 </div>
 <div class="loading-box" id="status" style="display:none;">
 <div class="spinner"></div>
@@ -1054,12 +1219,12 @@ video, canvas {
 </div>
 <div class="learn-guide-wrap">
   <a href="/guide" class="learn-guide-link">
-    <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-    Belajar cara guna
+    <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+    Cara guna
   </a>
   <a href="/pricelist" class="learn-guide-link">
-    <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="M9 12h6"></path><path d="M9 16h4"></path></svg>
-    Senarai Harga
+    <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+    Senarai harga
   </a>
 </div>
 <div id="result"></div>
@@ -1080,49 +1245,50 @@ video, canvas {
   </div>
 </footer>
 </div>
-<nav class="mobile-tab-bar" id="homeMobileTabBar" aria-label="Bottom navigation">
-  <div class="mobile-tab-inner" id="homeTabInner">
-    <div class="lgt-lens" id="homeLgtLens" aria-hidden="true"></div>
-    <button type="button" class="m-tab-btn active" onclick="document.querySelector('.mobile-phone-frame')?.scrollTo({top:0,behavior:'smooth'})">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2l1.5-2h5L16 6h2a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"></path><circle cx="12" cy="12.5" r="3"></circle></svg>
-      <span>Scanner</span>
+<nav class="mobile-tab-bar" id="homeMobileTabBar" aria-label="Navigasi bawah">
+  <div class="mobile-tab-inner">
+    <button type="button" class="m-tab-btn active" aria-current="page" onclick="document.querySelector('.mobile-phone-frame')?.scrollTo({top:0,behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <span>Imbas</span>
     </button>
     <a href="/account?view=rewards" class="m-tab-btn">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-      <span>Rewards</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span>Ganjaran</span>
     </a>
     <a href="/account?view=orders" class="m-tab-btn">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line></svg>
-      <span>Orders</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span>Pesanan</span>
     </a>
     <a href="/account?view=profile" class="m-tab-btn">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      <span>Account</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Akaun</span>
     </a>
   </div>
 </nav>
 <script>
-(function initHomeLiquidGlassNav() {
-  const positionLens = () => {
-    const inner = document.getElementById("homeTabInner");
-    const lens = document.getElementById("homeLgtLens");
-    if (!inner || !lens) return;
-    const activeBtn = inner.querySelector(".m-tab-btn.active") || inner.querySelector(".m-tab-btn");
-    if (!activeBtn) return;
-    const innerRect = inner.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    if (!innerRect.width || !btnRect.width) return;
-    const targetW = Math.max(btnRect.width - 10, 72);
-    const centerX = (btnRect.left - innerRect.left - inner.clientLeft) + btnRect.width / 2;
-    lens.style.width = targetW.toFixed(1) + "px";
-    lens.style.transform = `translate3d(${(centerX - targetW / 2).toFixed(1)}px, 0, 0)`;
-  };
-  requestAnimationFrame(positionLens);
-  window.addEventListener("resize", positionLens);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(positionLens);
-  }
+(function initRestaurantHeader() {
+  let cached = "";
+  try { cached = localStorage.getItem("afrc_restaurant_name") || ""; } catch (e) {}
+  if (cached) setRestaurantName(cached);
 })();
+function setRestaurantName(name) {
+  const clean = String(name || "").trim();
+  if (!clean) return;
+  const el = document.getElementById("homeRestaurantName");
+  if (el) el.textContent = clean;
+  const fb = document.getElementById("footerBrandName");
+  if (fb) fb.textContent = clean;
+  document.title = clean + " - Self Service";
+  try { localStorage.setItem("afrc_restaurant_name", clean); } catch (e) {}
+}
+function setOpenStatus(isOpen) {
+  const dot = document.getElementById("homeStatusDot");
+  const txt = document.getElementById("homeStatusText");
+  if (!dot || !txt) return;
+  dot.classList.remove("unknown", "closed");
+  if (isOpen === false) dot.classList.add("closed");
+  txt.textContent = isOpen === false ? " \u00b7 Tutup" : " \u00b7 Buka";
+}
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
 const capBtn = document.getElementById('capture');
@@ -1466,10 +1632,8 @@ async function checkClientState() {
       return true;
     }
     const state = await res.json();
-    if (state.restaurant_name) {
-      const fb = document.getElementById("footerBrandName");
-      if (fb) fb.textContent = state.restaurant_name;
-    }
+    if (state.restaurant_name) setRestaurantName(state.restaurant_name);
+    if (state.operation_hours) setOpenStatus(state.operation_hours.is_open !== false);
     if (state.client_token) {
       try { localStorage.setItem("afrc_client_id", state.client_token); } catch (e) {}
       setCookie("afrc_client_id", state.client_token, 86400 * 30);
@@ -2154,39 +2318,29 @@ function showBill(data) {
     const txt = document.getElementById("kioskLoyaltyText");
     const titleEl = document.getElementById("kioskLoyaltyTitle");
     const subEl = document.getElementById("kioskLoyaltySub");
-    const iconWrap = document.getElementById("kioskLoyaltyIconWrap");
-    if (!pill || !txt) return;
+    const avatar = document.getElementById("kioskLoyaltyAvatar");
+    if (!pill || !txt || !titleEl || !subEl) return;
+    const rate = Number(data.points_per_rm || 0);
     if (data.authenticated && data.user) {
-      const firstName = String(data.user.name || "Member").split(" ")[0].slice(0, 16);
+      const firstName = String(data.user.name || "Ahli").split(" ")[0].slice(0, 16);
       const pts = Number(data.user.points_balance || 0);
-      if (titleEl) titleEl.textContent = `Hi, ${firstName}`;
-      if (subEl) subEl.textContent = `${pts.toLocaleString()} pts available`;
-      if (iconWrap) {
-        const avatarLink = document.createElement("a");
-        avatarLink.href = "/account?view=profile";
-        avatarLink.id = "kioskLoyaltyIconWrap";
-        avatarLink.setAttribute("aria-label", "Account");
-        avatarLink.style.cssText = iconWrap.getAttribute("style") || "";
-        avatarLink.style.textDecoration = "none";
-        avatarLink.style.color = "inherit";
-        avatarLink.style.cursor = "pointer";
-        if (data.user.avatar_url) {
-          avatarLink.style.borderRadius = "50%";
-          avatarLink.innerHTML = `<img src="${esc(data.user.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;" referrerpolicy="no-referrer">`;
-        } else {
-          avatarLink.innerHTML = iconWrap.innerHTML;
-        }
-        iconWrap.replaceWith(avatarLink);
+      titleEl.textContent = `Hai, ${firstName}`;
+      subEl.innerHTML = `${esc(pts.toLocaleString("en-US"))} <small>mata</small>`;
+      if (avatar && data.user.avatar_url) {
+        avatar.innerHTML = `<img src="${esc(data.user.avatar_url)}" alt="" referrerpolicy="no-referrer">`;
+        avatar.style.display = "block";
       }
-      pill.style.display = "inline-flex";
-      pill.style.background = "#ff5e36";
-      txt.textContent = "View Rewards";
+      pill.href = "/account?view=rewards";
+      txt.textContent = "Tebus ganjaran";
     } else if (data.unclaimed && data.unclaimed.has_unclaimed && data.unclaimed.points > 0) {
-      const uPts = Number(data.unclaimed.points).toLocaleString();
-      if (titleEl) titleEl.textContent = `+${uPts} Unclaimed Points`;
-      if (subEl) subEl.textContent = `Sign in to save Bill #${data.unclaimed.bill_number || ''} points`;
-      pill.style.background = "#ff5e36";
-      txt.textContent = "Claim Points";
+      const uPts = Number(data.unclaimed.points).toLocaleString("en-US");
+      titleEl.textContent = `Bil #${data.unclaimed.bill_number || ""} belum dituntut`;
+      subEl.innerHTML = `+${esc(uPts)} <small>mata</small>`;
+      txt.textContent = "Tuntut mata";
+    } else {
+      titleEl.textContent = "Daftar masuk untuk kupon";
+      subEl.innerHTML = rate > 0 ? `${esc(rate)} <small>mata / RM1</small>` : "Kumpul mata";
+      txt.textContent = "Daftar masuk";
     }
   } catch (e) {}
 })();
