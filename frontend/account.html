@@ -122,14 +122,14 @@
   .page-wrap {
     max-width: 1360px;
     margin: 0 auto;
-    padding: 1.5rem 1.5rem 6rem;
+    padding: 1.5rem 1.5rem 7rem;
   }
   @media (min-width: 1024px) {
     .page-wrap { padding-bottom: 3rem; }
   }
   @media (max-width: 640px) {
     .app-header-inner { padding: 0.75rem 1rem; }
-    .page-wrap { padding: 1rem 1rem 6.25rem; }
+    .page-wrap { padding: 1rem 1rem 7rem; }
   }
 
   /* Alert Banners */
@@ -745,7 +745,7 @@
     margin-top: 1px;
   }
 
-  /* Mobile Bottom Tab Bar (Liquid Glass style) */
+  /* Mobile Bottom Tab Bar (shared style with main page) */
   .mobile-tab-bar {
     position: fixed;
     left: 0;
@@ -761,48 +761,22 @@
   }
   .mobile-tab-inner {
     pointer-events: auto;
-    position: relative;
-    max-width: 420px;
-    height: 64px;
+    max-width: 374px;
+    height: 72px;
     margin: 0 auto;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 0 8px;
+    background: #ffffff;
+    border: 1px solid #ece5dc;
+    border-radius: 28px;
+    padding: 0 6px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
-    box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
-    overflow: visible;
-  }
-  .lgt-lens {
-    position: absolute;
-    top: 5px;
-    bottom: 5px;
-    left: 0;
-    border-radius: 999px;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 247, 237, 0.78) 55%, rgba(255, 237, 213, 0.82) 100%);
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    box-shadow:
-      0 6px 16px -4px rgba(255, 94, 54, 0.22),
-      0 2px 6px -2px rgba(15, 23, 42, 0.08),
-      inset 0 0 0 1px rgba(255, 94, 54, 0.28),
-      inset 0 2px 2px rgba(255, 255, 255, 0.98),
-      inset 0 -1.5px 2px rgba(255, 94, 54, 0.14);
-    will-change: transform, width;
+    box-shadow: 0 10px 28px -14px rgba(31, 26, 23, 0.18);
   }
   .m-tab-btn {
-    position: relative;
-    z-index: 2;
     border: none;
     background: transparent;
-    color: #94a3b8;
+    color: #4b4540;
     font: inherit;
     height: 100%;
     padding: 0 0.25rem;
@@ -810,34 +784,27 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.2rem;
+    gap: 0.3rem;
     cursor: pointer;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.24s ease;
+    transition: color 0.2s ease;
   }
   .m-tab-btn svg {
-    transition: color 0.24s ease, filter 0.24s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    width: 23px;
+    height: 23px;
   }
   .m-tab-btn span {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 0.74rem;
+    font-weight: 600;
     line-height: 1;
-    color: #94a3b8;
-    opacity: 1;
-    transition: color 0.24s ease;
   }
+  .m-tab-btn:hover { color: #1f1a17; }
   .m-tab-btn.active {
     color: #ff5e36;
   }
-  .m-tab-btn.active svg {
-    color: #ff5e36;
-    filter: drop-shadow(0 0 5px rgba(255, 94, 54, 0.25));
-    transform: scale(1.04);
-  }
   .m-tab-btn.active span {
-    color: #ff5e36;
+    font-weight: 700;
   }
 
   /* Modals & Toast */
@@ -1105,24 +1072,23 @@
 </div>
 
 <!-- MOBILE BOTTOM TAB BAR -->
-<nav class="mobile-tab-bar" id="mobileTabBar" aria-label="Mobile navigation">
+<nav class="mobile-tab-bar" id="mobileTabBar" aria-label="Navigasi bawah">
   <div class="mobile-tab-inner" id="mobileTabInner">
-    <div class="lgt-lens" id="lgtLens" aria-hidden="true"></div>
     <a href="/" class="m-tab-btn" id="mobileScanLink">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 012-2h2l1.5-2h5L16 6h2a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"></path><circle cx="12" cy="12.5" r="3"></circle></svg>
-      <span id="mobileScanLabel">Scanner</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <span id="mobileScanLabel">Imbas</span>
     </a>
     <button type="button" class="m-tab-btn active" data-mview="rewards" onclick="switchView('rewards')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-      <span>Rewards</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span>Ganjaran</span>
     </button>
     <button type="button" class="m-tab-btn" data-mview="orders" onclick="switchView('orders')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line></svg>
-      <span>Orders</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span>Pesanan</span>
     </button>
     <button type="button" class="m-tab-btn" data-mview="profile" onclick="switchView('profile')">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      <span>Account</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Akaun</span>
     </button>
   </div>
 </nav>
@@ -1192,7 +1158,7 @@ if (nextUrl && nextUrl.startsWith("/")) {
   const mScan = document.getElementById("mobileScanLink");
   const mLbl = document.getElementById("mobileScanLabel");
   if (mScan) mScan.href = nextUrl;
-  if (mLbl && nextUrl.startsWith("/pay")) mLbl.textContent = "Bill";
+  if (mLbl && nextUrl.startsWith("/pay")) mLbl.textContent = "Bil";
   const gCont = document.getElementById("guestContinueScanLink");
   if (gCont) gCont.href = nextUrl;
 }
@@ -1233,73 +1199,6 @@ function copyText(code) {
   navigator.clipboard.writeText(code).then(() => showToast("Copied voucher code: " + code)).catch(() => {});
 }
 
-let _lgtCurX = null;
-let _lgtCurW = null;
-let _lgtRaf = 0;
-
-function updateLiquidGlassLens(immediate = false) {
-  const inner = document.getElementById("mobileTabInner");
-  const lens = document.getElementById("lgtLens");
-  if (!inner || !lens) return;
-  const activeBtn = inner.querySelector(".m-tab-btn.active") || inner.querySelector(".m-tab-btn");
-  if (!activeBtn || inner.clientWidth === 0) return;
-
-  const innerRect = inner.getBoundingClientRect();
-  const btnRect = activeBtn.getBoundingClientRect();
-  if (!innerRect.width || !btnRect.width) return;
-
-  const targetW = Math.max(btnRect.width - 10, 72);
-  const centerX = (btnRect.left - innerRect.left - inner.clientLeft) + btnRect.width / 2;
-  const targetX = centerX - targetW / 2;
-
-  const paint = (x, w) => {
-    lens.style.width = w.toFixed(1) + "px";
-    lens.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-  };
-
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (immediate || reduce || _lgtCurX === null) {
-    cancelAnimationFrame(_lgtRaf);
-    _lgtCurX = targetX;
-    _lgtCurW = targetW;
-    paint(_lgtCurX, _lgtCurW);
-    return;
-  }
-
-  const fromX = _lgtCurX;
-  const fromW = _lgtCurW;
-  const z = 0.53, wn = 11.1, wd = wn * Math.sqrt(1 - z * z), k = z / Math.sqrt(1 - z * z);
-  const spring = (t) => (t <= 0 ? 0 : 1 - Math.exp(-z * wn * t) * (Math.cos(wd * t) + k * Math.sin(wd * t)));
-
-  cancelAnimationFrame(_lgtRaf);
-  const t0 = performance.now();
-  const tick = (now) => {
-    const t = (now - t0) / 1000;
-    const done = t >= 1.1;
-    const p = done ? 1 : spring(t);
-    _lgtCurX = fromX + (targetX - fromX) * p;
-    _lgtCurW = fromW + (targetW - fromW) * p;
-    paint(_lgtCurX, _lgtCurW);
-    if (!done) _lgtRaf = requestAnimationFrame(tick);
-  };
-  _lgtRaf = requestAnimationFrame(tick);
-}
-
-(function initLiquidGlassNavObserver() {
-  const bar = document.getElementById("mobileTabBar");
-  if (bar && typeof MutationObserver !== "undefined") {
-    new MutationObserver(() => {
-      if (bar.classList.contains("visible")) {
-        requestAnimationFrame(() => updateLiquidGlassLens(true));
-      }
-    }).observe(bar, { attributes: true, attributeFilter: ["class"] });
-  }
-  window.addEventListener("resize", () => updateLiquidGlassLens(true));
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => updateLiquidGlassLens(true));
-  }
-})();
-
 function switchView(viewName) {
   document.querySelectorAll(".side-nav-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.view === viewName);
@@ -1307,7 +1206,6 @@ function switchView(viewName) {
   document.querySelectorAll(".m-tab-btn[data-mview]").forEach(b => {
     b.classList.toggle("active", b.dataset.mview === viewName);
   });
-  updateLiquidGlassLens(false);
   document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
   const pane = document.getElementById("view-" + viewName);
   if (pane) pane.classList.add("active");
